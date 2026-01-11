@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  CloudFormation template demonstrating EventBridge Rule tagging convention.
+  Rules are tagged with a "Service" tag to identify the consuming service.
+
+Parameters:
+  ServiceName:
+    Type: String
+    Description: Name of the consuming service (kebab-case, e.g., "order-service")
+    AllowedPattern: '^[a-z][a-z0-9-]*[a-z0-9]$'
+    ConstraintDescription: Service name must be kebab-case (lowercase letters, numbers, and hyphens)
+
+  EventBusName:
+    Type: String
+    Default: default
+    Description: Name of the EventBridge event bus
+
+  DetailType:
+    Type: String
+    Description: The detail-type to match (e.g., "OrderCreated")
+
+Resources:
+  TaggedRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub '${ServiceName}-${DetailType}'
+      Description: !Sub 'Rule for ${ServiceName} consuming ${DetailType} events'
+      EventBusName: !Ref EventBusName
+      EventPattern:
+        detail-type:
+          - !Ref DetailType
+      State: ENABLED
+      Tags:
+        - Key: Service
+          Value: !Ref ServiceName
+      # Targets would be added here in a real deployment
+      # Targets:
+      #   - Id: target-1
+      #     Arn: !GetAtt MyLambdaFunction.Arn
+
+Outputs:
+  RuleName:
+    Description: Name of the EventBridge Rule
+    Value: !Ref TaggedRule
+
+  RuleArn:
+    Description: ARN of the EventBridge Rule
+    Value: !GetAtt TaggedRule.Arn
+
+  ServiceTag:
+    Description: The Service tag value applied to the rule
+    Value: !Ref ServiceName

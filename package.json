@@ -1,0 +1,30 @@
+{
+  "name": "simple-eventbridge-service-relationships",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "cdk": "bunx cdk",
+    "synth": "bunx cdk synth",
+    "deploy": "bunx cdk deploy",
+    "seed": "bun run scripts/seed-events.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^25.0.6",
+    "fast-check": "^4.5.3",
+    "vitest": "^4.0.16"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@aws-sdk/client-eventbridge": "^3.966.0",
+    "@aws-sdk/client-schemas": "^3.966.0",
+    "@ts-graphviz/adapter": "^3.0.5",
+    "aws-cdk-lib": "^2.234.1",
+    "constructs": "^10.4.4"
+  }
+}

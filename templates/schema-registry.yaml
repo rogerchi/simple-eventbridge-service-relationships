@@ -1,0 +1,35 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  CloudFormation template for EventBridge Schema Registry and Schema Discoverer.
+  Enables automatic schema discovery for events on the specified event bus.
+
+Parameters:
+  EventBusName:
+    Type: String
+    Default: default
+    Description: Name of the EventBridge event bus to discover schemas from
+
+  RegistryName:
+    Type: String
+    Default: discovered-schemas
+    Description: Name for the Schema Registry
+
+Resources:
+  SchemaDiscoverer:
+    Type: AWS::EventSchemas::Discoverer
+    Properties:
+      SourceArn: !Sub 'arn:aws:events:${AWS::Region}:${AWS::AccountId}:event-bus/${EventBusName}'
+      Description: !Sub 'Schema Discoverer for ${EventBusName} event bus'
+
+Outputs:
+  DiscovererId:
+    Description: ID of the Schema Discoverer
+    Value: !Ref SchemaDiscoverer
+    Export:
+      Name: !Sub '${AWS::StackName}-DiscovererId'
+
+  DiscovererArn:
+    Description: ARN of the Schema Discoverer
+    Value: !GetAtt SchemaDiscoverer.DiscovererArn
+    Export:
+      Name: !Sub '${AWS::StackName}-DiscovererArn'
